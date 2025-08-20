@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <title>User Registration</title>
+</head>
+<body>
+    <div style="background-color: rgb(241, 86, 20);">
+    <div>
+        <h2><center>
+            <a class="navbar-brand" href="/products"><img src="\media\image\logo.png.jpg" width="250px" height="150px"></a>
+        </center></h2>
+        
+    </div>
+    
+    <div class="container" >
+        <div class="row mt-5">
+            <div class="col-md-4 mt-5 mx-auto shadow p-5" style="background-color: rgb(148, 250, 15);">
+                <h2 class="mb-5 text-center">User Registration</h2>
+                {% if errmsg %}
+                    <div class="alert alert-danger" role="alert">
+                        {{errmsg}}
+                    </div>
+                {% endif %}
+                {% if success %}
+                    <div class="alert alert-success" role="alert">
+                        {{success}}
+                    </div>
+                {% endif %}    
+                <form method="POST" action="">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="input1" class="form-label"><strong>Username:</strong></label>
+                        <input type="email" class="form-control" name="uname" id="input1" placeholder="name@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="input2" class="form-label"><strong> First name</strong></label>
+                        <input type="text" class="form-control" name="fname" id="input2" placeholder="Enter First name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="input3" class="form-label"><strong>Last Name</strong></label>
+                        <input type="text" class="form-control" name="lname" id="input3" placeholder="Enter Last name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="input4" class="form-label"><strong>Password:</strong></label>
+                        <input type="password" class="form-control" name="upass" id="input4" placeholder="enter password">
+                    </div>
+                    <div class="mb-3">
+                        <label for="input5" class="form-label"><strong>Confirm Password:</strong></label>
+                        <input type="password" class="form-control" name="ucpass" id="input5" placeholder="enter password">
+                    </div>
+                    <div class="mb-3">
+                        <input type="submit" class="btn btn-primary" value="Register">
+                        Already User?&nbsp;&nbsp;&nbsp;<a href="/login" style="text-decoration: none;">Login</a>
+                    </div>  
+                </form>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/popper.js' %}"></script>
+</body>
+</html>
